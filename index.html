@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankit Weds Monika | Premium Invite</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --pink-bg: #ffe4e1;
+            --glass: rgba(255, 255, 255, 0.25);
+            --gold: #d4af37;
+            --maroon: #800000;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            height: 100%; width: 100%;
+            overflow: hidden; /* Scroll Band */
+            font-family: 'Poppins', sans-serif;
+            background: var(--pink-bg);
+        }
+
+        /* Liquid Background Animation */
+        .liquid-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            z-index: -1;
+            filter: blur(80px);
+            animation: move 10s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: scale(1) translate(0,0); }
+            to { transform: scale(1.2) translate(20px, 20px); }
+        }
+
+        /* Screen Wrapper */
+        .screen {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            visibility: hidden;
+            opacity: 0;
+        }
+
+        .active { visibility: visible; opacity: 1; }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 30px;
+            padding: 40px;
+            width: 85%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            color: var(--maroon);
+        }
+
+        h1 { font-family: 'Great Vibes', cursive; font-size: 3.5rem; margin: 10px 0; }
+        p { font-weight: 300; line-height: 1.6; }
+
+        /* Custom Next Button */
+        .next-btn {
+            background: var(--maroon);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(128,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .next-btn:hover { transform: scale(1.05); background: #a00000; }
+
+        /* Game Section */
+        #game-canvas {
+            background: white;
+            border-radius: 10px;
+            margin-top: 10px;
+            cursor: crosshair;
+        }
+
+        /* Loader */
+        #loader {
+            position: fixed;
+            background: #000;
+            z-index: 9999;
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="liquid-bg"></div>
+
+    <div id="loader">
+        <h2 style="font-family: 'Great Vibes'; font-size: 2.5rem;">Hello Bhaiyo...</h2>
+        <p>Taiyaar ho jao ek dhamaake ke liye!</p>
+        <div style="width: 200px; height: 2px; background: #333; margin-top: 20px;">
+            <div id="bar" style="width: 0%; height: 100%; background: var(--gold);"></div>
+        </div>
+    </div>
+
+    <div class="screen active" id="s1">
+        <div class="glass-card">
+            <h1>Namaskar!</h1>
+            <p>Bhamu Parivar ki taraf se aap sabhi ka tahe dil se swagat hai.</p>
+            <button class="next-btn" onclick="nextScreen('s1', 's2')">Aage Chalein →</button>
+        </div>
+    </div>
+
+    <div class="screen" id="s2">
+        <div class="glass-card">
+            <h3 style="letter-spacing: 3px;">SHUBH VIVAH</h3>
+            <h1>Ankit</h1>
+            <h2 style="font-family: 'Great Vibes';">weds</h2>
+            <h1>Monika</h1>
+            <button class="next-btn" onclick="nextScreen('s2', 's3')">Kab Hai? Dekhein →</button>
+        </div>
+    </div>
+
+    <div class="screen" id="s3">
+        <div class="glass-card">
+            <h2>Save The Date</h2>
+            <h1 style="color: #d4af37;">20 April 2026</h1>
+            <p><b>Venue:</b> Dunkar<br>Bhamu Parivar House</p>
+            <p>Bhaiyo, poore parivar ke saath ana hai, koi bahana nahi chalega!</p>
+            <button class="next-btn" onclick="nextScreen('s3', 's4')">Thoda Maze Karein? →</button>
+        </div>
+    </div>
+
+    <div class="screen" id="s4">
+        <div class="glass-card">
+            <h3>Dhol Tasha Game</h3>
+            <p>Guide: Screen par tap karo aur "Dhol" ko niche girne se bachao!</p>
+            <canvas id="game-canvas" width="250" height="300"></canvas>
+            <button class="next-btn" onclick="nextScreen('s4', 's5')">Game Skip Karein →</button>
+        </div>
+    </div>
+
+    <div class="screen" id="s5">
+        <div class="glass-card">
+            <h1>Milte Hain!</h1>
+            <p>Aapki upasthiti hamare liye sabse bada uphaar hogi.</p>
+            <hr style="border: 0.5px solid rgba(255,255,255,0.3); margin: 20px 0;">
+            <p style="font-size: 0.9rem;">From:</p>
+            <h2 style="font-family: 'Great Vibes';">Ankit ki taraf se</h2>
+            <button class="next-btn" onclick="location.reload()">Wapas Dekhein</button>
+        </div>
+    </div>
+
+    <script>
+        // Loader Logic
+        let i = 0;
+        let inv = setInterval(() => {
+            if(i >= 100) {
+                clearInterval(inv);
+                gsap.to("#loader", { y: "-100%", duration: 1.2, ease: "power4.inOut" });
+            } else {
+                i++;
+                document.getElementById('bar').style.width = i + "%";
+            }
+        }, 30);
+
+        // Navigation Logic (Smooth Transition)
+        function nextScreen(current, next) {
+            gsap.to(`#${current} .glass-card`, { x: -100, opacity: 0, duration: 0.5 });
+            setTimeout(() => {
+                document.getElementById(current).classList.remove('active');
+                document.getElementById(next).classList.add('active');
+                gsap.fromTo(`#${next} .glass-card`, { x: 100, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5 });
+                if(next === 's4') initGame();
+            }, 500);
+        }
+
+        // Mini Game Logic
+        function initGame() {
+            const canvas = document.getElementById('game-canvas');
+            const ctx = canvas.getContext('2d');
+            let dholY = 150;
+            let gravity = 0.5;
+            let lift = -8;
+            let velocity = 0;
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                // Draw Dhol
+                ctx.fillStyle = "#800000";
+                ctx.fillRect(100, dholY, 40, 30);
+                ctx.fillStyle = "white";
+                ctx.fillText("DHOL", 105, dholY + 20);
+
+                velocity += gravity;
+                dholY += velocity;
+
+                if(dholY > canvas.height - 30) { dholY = canvas.height - 30; velocity = 0; }
+                if(dholY < 0) { dholY = 0; velocity = 0; }
+
+                requestAnimationFrame(draw);
+            }
+            canvas.addEventListener('mousedown', () => { velocity = lift; });
+            draw();
+        }
+    </script>
+</body>
+</html>
+
